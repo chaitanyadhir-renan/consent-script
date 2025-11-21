@@ -1,5 +1,10 @@
-check are the consent sent by user:{user-consent}
-same as the true consent: {true-consent}
-if yes then return true
-else return false
-only give output either "True" or "false"
+Given the following:
+- User's provided consent statement: {user-consent}
+- Official consent text: {true-consent}
+
+Instructions:
+1. Determine whether the user's consent statement matches the intent and meaning of the official consent, even if the user's name differs or the statement is in another language.
+2. Focus on semantic equivalence, not exact wording, and allow for differences in language or phrasing.
+3. Output only "True" if you confirm the user's consent is equivalent in meaning and intent to the official text; otherwise, output only "False".
+
+Respond with either "True" or "False" only.

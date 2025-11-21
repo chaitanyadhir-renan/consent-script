@@ -4,10 +4,10 @@ from fastapi import FastAPI, File, UploadFile
 from fastapi.responses import JSONResponse
 
 from tools.confirmation import double_check
+from tools.language_check import LanguageDetector
 from tools.llm_provider import LLM_provider
 from tools.asr import ASRProcess
 from tools.comparision import comparision_of_consent
-# from tools.translate import translating_the_speech
 
 app = FastAPI()
 
@@ -22,18 +22,21 @@ async def consent_confirmation(audio_file: UploadFile = File(...)):
     # Perform ASR on the audio file
     asr_instance = ASRProcess()
     asr_result = asr_instance.perform_asr(temp_file_path)
-
     print("file has been transcribed")
-    # trans=translating_the_speech()
-    # tranlated_vesion=trans.translate_content(asr_result)
 
-    # Perform consent comparison
-    comparison_instance = comparision_of_consent()
-    comparison_result = comparison_instance.comparing_similarity(asr_result)
-    print(f"comparision thorugh wer is : {comparison_result}")
+    #language check 
+    language_checkpoint=LanguageDetector()
+    lang= language_checkpoint.get_language(asr_result)
+    
+    if lang== 'en': 
+        print("language detected : english")
+        # Perform consent comparison
+        comparison_instance = comparision_of_consent()
+        comparison_result = comparison_instance.comparing_similarity(asr_result)
+        print(f"comparision thorugh wer is : {comparison_result}")
 
-    if (comparison_result == False):
-        return JSONResponse(content={"check": False})
+        if (comparison_result == False):
+            return JSONResponse(content={"check": False})
     
     BP=double_check()
     confirmation_prompt=BP.build_prompt(asr_result)
