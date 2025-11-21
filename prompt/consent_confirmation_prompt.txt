@@ -1,0 +1,4 @@
+check are the consent sent by user:{user-consent}
+same as the true consent: {true-consent}
+if yes then return true
+else return false
