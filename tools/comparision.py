@@ -1,3 +1,5 @@
+import string
+
 class comparision_of_consent:
     def comparing_similarity(self, asr_text):
         # Read the consent script from file
@@ -6,6 +8,14 @@ class comparision_of_consent:
                 script_text = file.read()
         except Exception:
             return False
+
+        # Function to remove punctuation from a string
+        def remove_punctuation(text):
+            return text.translate(str.maketrans('', '', string.punctuation))
+
+        # Remove punctuations from both script_text and asr_text before processing
+        script_text = remove_punctuation(script_text)
+        asr_text = remove_punctuation(asr_text)
 
         # Simple WER calculation function
         def wer(ref, hyp):
@@ -34,6 +44,7 @@ class comparision_of_consent:
             return error / len(ref_words)
 
         score = wer(script_text, asr_text)
+        print(f"the wer score is {score}")
         if score < 0.5:
             return True
         else:
