@@ -4,7 +4,7 @@ from fastapi import FastAPI, File, UploadFile
 from fastapi.responses import JSONResponse
 
 from tools.confirmation import double_check
-from tools.language_check import LanguageDetector
+# from tools.language_check import LanguageDetector
 from tools.llm_provider import LLM_provider
 from tools.asr import ASRProcess
 from tools.comparision import comparision_of_consent
@@ -28,15 +28,15 @@ async def consent_confirmation(audio_file: UploadFile = File(...)):
     language_checkpoint=LanguageDetector()
     lang= language_checkpoint.get_language(asr_result)
     
-    if lang== 'en': 
-        print("language detected : english")
+    # if lang== 'en': 
+    #     print("language detected : english")
         # Perform consent comparison
-        comparison_instance = comparision_of_consent()
-        comparison_result = comparison_instance.comparing_similarity(asr_result)
-        print(f"comparision thorugh wer is : {comparison_result}")
+    comparison_instance = comparision_of_consent()
+    comparison_result = comparison_instance.comparing_similarity(asr_result)
+    print(f"comparision thorugh wer is : {comparison_result}")
 
-        if (comparison_result == False):
-            return JSONResponse(content={"check": False})
+    if (comparison_result == False):
+        return JSONResponse(content={"check": False})
     
     BP=double_check()
     confirmation_prompt=BP.build_prompt(asr_result)

@@ -45,7 +45,7 @@ class comparision_of_consent:
 
         score = wer(script_text, asr_text)
         print(f"the wer score is {score}")
-        if score < 0.5:
+        if score < 0.2: #come up with an accurate threshold
             return True
         else:
             return False
